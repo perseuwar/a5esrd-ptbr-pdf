@@ -1,11 +1,12 @@
 {
-  "_comentario": "Meios de pagamento da seção «Pague o quanto quiser». Campo vazio = não aparece. Use chave Pix aleatória ou e-mail, nunca o CPF: o QR Code expõe a chave.",
+  "_comentario": "Meios de pagamento da seção «Pague o quanto quiser». Campo vazio = não aparece. pix.copia_e_cola (código copiado do app do banco, sem valor) tem prioridade sobre chave/nome/cidade. Nunca use o CPF como chave: o QR Code expõe a chave.",
   "pix": {
+    "copia_e_cola": "00020126580014BR.GOV.BCB.PIX0136ceb6c8bd-6b82-41a6-9bf4-68a16abe082b5204000053039865802BR5922Matheus de Souza Teles6009SAO PAULO62140510PFmGxiJR6v63046FB5",
     "chave": "",
     "nome": "",
     "cidade": ""
   },
-  "link_pagamento": "",
-  "rotulo_link_pagamento": "Pagar com cartão ou Pix",
+  "link_pagamento": "https://nubank.com.br/cobrar/emxk/6b1075c6-9680-4618-8e37-befbd70eea46",
+  "rotulo_link_pagamento": "Abrir a cobrança Pix no Nubank",
   "itch": ""
 }

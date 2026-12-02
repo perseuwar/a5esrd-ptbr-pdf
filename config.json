@@ -1,0 +1,11 @@
+{
+  "_comentario": "Meios de pagamento da seção «Pague o quanto quiser». Campo vazio = não aparece. Use chave Pix aleatória ou e-mail, nunca o CPF: o QR Code expõe a chave.",
+  "pix": {
+    "chave": "",
+    "nome": "",
+    "cidade": ""
+  },
+  "link_pagamento": "",
+  "rotulo_link_pagamento": "Pagar com cartão ou Pix",
+  "itch": ""
+}

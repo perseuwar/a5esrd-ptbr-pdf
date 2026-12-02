@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A5E SRD em português</title>
+<meta name="description" content="Tradução não oficial do A5E System Reference Document (Level Up: Advanced 5th Edition) para o português do Brasil, em PDF, sob a licença CC BY 4.0.">
+<style>
+  :root {
+    --fundo: #f7f5f0; --cartao: #ffffff; --texto: #1f1d1a; --suave: #6b655c;
+    --borda: #e2ddd3; --destaque: #8a2b1f; --destaque-texto: #ffffff; --hover: #f1ede4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #191816; --cartao: #22201d; --texto: #ece7df; --suave: #a39c90;
+      --borda: #36332e; --destaque: #e08a6f; --destaque-texto: #191816; --hover: #2b2925;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.15rem; margin: 36px 0 2px; }
+  h3 { margin: 0 0 4px; font-size: 1rem; }
+  p { margin: 0 0 12px; }
+  a { color: var(--destaque); }
+  .lead { color: var(--suave); font-size: 1.05rem; }
+  .sub { color: var(--suave); font-size: .9rem; margin: 0 0 10px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+  .botao, button { display: inline-block; background: var(--destaque); color: var(--destaque-texto);
+           border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 600;
+           text-decoration: none; cursor: pointer; }
+  .botao.secundario { background: transparent; color: var(--destaque); box-shadow: inset 0 0 0 1.5px var(--destaque); }
+  .botao small { font-weight: 400; opacity: .85; }
+  ol { list-style: none; margin: 0; padding: 0; background: var(--cartao);
+       border: 1px solid var(--borda); border-radius: 10px; overflow: hidden; }
+  li + li { border-top: 1px solid var(--borda); }
+  li a { display: flex; align-items: baseline; gap: 12px; padding: 11px 14px; color: var(--texto); text-decoration: none; }
+  li a:hover, li a:focus-visible { background: var(--hover); }
+  .n { width: 1.6em; text-align: right; color: var(--suave); font-variant-numeric: tabular-nums; flex: none; }
+  .t { flex: 1; font-weight: 500; }
+  .m { color: var(--suave); font-size: .85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .apoio { margin-top: 40px; padding: 20px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; }
+  .apoio h2 { margin-top: 0; }
+  .pix { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin-top: 16px; }
+  .pix img { border-radius: 8px; background: #fff; flex: none; }
+  .pix > div { flex: 1; min-width: 220px; }
+  textarea { width: 100%; font: 12px/1.4 ui-monospace, Consolas, monospace; padding: 8px; border-radius: 6px;
+             border: 1px solid var(--borda); background: var(--fundo); color: var(--texto); resize: none; margin-bottom: 8px; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--borda); color: var(--suave); font-size: .875rem; }
+  footer p { margin-bottom: 8px; }
+  @media (max-width: 480px) { h1 { font-size: 1.6rem; } .m { font-size: .8rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>A5E SRD em português</h1>
+    <p class="lead">Tradução para o português do Brasil do <em>A5E System Reference Document</em>
+      (Level Up: Advanced 5th Edition), em PDF, um arquivo por capítulo.</p>
+    <p class="botoes">
+      <a class="botao" href="{{zip}}" download>Baixar tudo <small>({{qtd}} capítulos, ZIP de {{zip_tamanho}})</small></a>
+    </p>
+    <p class="sub" style="margin-top:10px">Versão {{versao}}, de {{data}}.</p>
+  </header>
+
+  {{capitulos}}
+
+  {{pagamento}}
+
+  <footer>
+    <p>Esta é uma tradução <strong>não oficial</strong> e não tem endosso da EN Publishing.
+      O original é o A5E System Reference Document, © EN Publishing, publicado sob a licença
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a>.</p>
+    <p>Alterações em relação ao original: tradução para o português, medidas convertidas para o sistema métrico,
+      correção de erros do original e diagramação nova. A tradução é distribuída sob a mesma licença, CC BY 4.0;
+      cada PDF traz uma página de créditos.</p>
+    <p><a href="https://github.com/{{repo}}/releases">Versões anteriores</a></p>
+  </footer>
+</main>
+<script>
+  var b = document.getElementById("copiar");
+  if (b) b.addEventListener("click", function () {
+    var t = document.getElementById("pix");
+    t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject())
+      .catch(function () { document.execCommand("copy"); })
+      .finally(function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar código Pix"; }, 2000); });
+  });
+</script>
+</body>
+</html>

@@ -11,5 +11,3 @@ Alterações em relação ao original: tradução para o português; medidas con
 métrico; correção de erros do original; diagramação nova, que segue a do original.
 
 Esta tradução não tem endosso da EN Publishing. A licença não cobre marcas registradas.
-
-O código desta página (`publicar.py`, `modelo.html`) também é distribuído sob a CC BY 4.0.

@@ -1,0 +1,174 @@
+{
+  "versao": "v2026.12.02",
+  "data": "2026-12-02",
+  "capitulos": [
+    {
+      "numero": 1,
+      "livro": "AG",
+      "titulo": "Introdução",
+      "arquivo": "ag01-introducao.pdf",
+      "paginas": 3,
+      "bytes": 82328
+    },
+    {
+      "numero": 2,
+      "livro": "AG",
+      "titulo": "Criação de Personagem",
+      "arquivo": "ag02-criacao-de-personagem.pdf",
+      "paginas": 7,
+      "bytes": 153069
+    },
+    {
+      "numero": 3,
+      "livro": "AG",
+      "titulo": "Origens",
+      "arquivo": "ag03-origens.pdf",
+      "paginas": 58,
+      "bytes": 1372248
+    },
+    {
+      "numero": 4,
+      "livro": "AG",
+      "titulo": "Classes de Aventureiros",
+      "arquivo": "ag04-classes-de-aventureiros.pdf",
+      "paginas": 205,
+      "bytes": 5059767
+    },
+    {
+      "numero": 5,
+      "livro": "AG",
+      "titulo": "Equipamento",
+      "arquivo": "ag05-equipamento.pdf",
+      "paginas": 71,
+      "bytes": 1998767
+    },
+    {
+      "numero": 6,
+      "livro": "AG",
+      "titulo": "Multiclasse e Talentos",
+      "arquivo": "ag06-multiclasse-e-talentos.pdf",
+      "paginas": 30,
+      "bytes": 777241
+    },
+    {
+      "numero": 7,
+      "livro": "AG",
+      "titulo": "Valores de Atributo",
+      "arquivo": "ag07-valores-de-atributo.pdf",
+      "paginas": 16,
+      "bytes": 365792
+    },
+    {
+      "numero": 8,
+      "livro": "AG",
+      "titulo": "Aventurando-se",
+      "arquivo": "ag08-aventurando-se.pdf",
+      "paginas": 20,
+      "bytes": 439086
+    },
+    {
+      "numero": 9,
+      "livro": "AG",
+      "titulo": "Combate e Ação Baseada em Turnos",
+      "arquivo": "ag09-combate-e-acao-baseada-em-turnos.pdf",
+      "paginas": 21,
+      "bytes": 513214
+    },
+    {
+      "numero": 10,
+      "livro": "AG",
+      "titulo": "Manobras de Combate",
+      "arquivo": "ag10-manobras-de-combate.pdf",
+      "paginas": 37,
+      "bytes": 784614
+    },
+    {
+      "numero": 11,
+      "livro": "AG",
+      "titulo": "Conjuração",
+      "arquivo": "ag11-conjuracao.pdf",
+      "paginas": 163,
+      "bytes": 3700412
+    },
+    {
+      "numero": 12,
+      "livro": "AG",
+      "titulo": "Condições",
+      "arquivo": "ag12-condicoes.pdf",
+      "paginas": 13,
+      "bytes": 300462
+    },
+    {
+      "numero": 13,
+      "livro": "TT",
+      "titulo": "Criação de Encontros",
+      "arquivo": "tt13-criacao-de-encontros.pdf",
+      "paginas": 19,
+      "bytes": 559401
+    },
+    {
+      "numero": 14,
+      "livro": "TT",
+      "titulo": "Exploração",
+      "arquivo": "tt14-exploracao.pdf",
+      "paginas": 75,
+      "bytes": 4257464
+    },
+    {
+      "numero": 15,
+      "livro": "TT",
+      "titulo": "Desafios de Exploração",
+      "arquivo": "tt15-desafios-de-exploracao.pdf",
+      "paginas": 62,
+      "bytes": 1458664
+    },
+    {
+      "numero": 16,
+      "livro": "TT",
+      "titulo": "Moléstias",
+      "arquivo": "tt16-molestias.pdf",
+      "paginas": 17,
+      "bytes": 345038
+    },
+    {
+      "numero": 17,
+      "livro": "TT",
+      "titulo": "Recompensas de Aventura",
+      "arquivo": "tt17-recompensas-de-aventura.pdf",
+      "paginas": 38,
+      "bytes": 1399598
+    },
+    {
+      "numero": 18,
+      "livro": "TT",
+      "titulo": "Equipamento Encantado",
+      "arquivo": "tt18-equipamento-encantado.pdf",
+      "paginas": 181,
+      "bytes": 3635602
+    },
+    {
+      "numero": 19,
+      "livro": "MM",
+      "titulo": "Monstros",
+      "arquivo": "mm19-monstros.pdf",
+      "paginas": 284,
+      "bytes": 7049712
+    },
+    {
+      "numero": 20,
+      "livro": "MM",
+      "titulo": "Bestas e Criaturas",
+      "arquivo": "mm20-bestas-e-criaturas.pdf",
+      "paginas": 35,
+      "bytes": 1297559
+    },
+    {
+      "numero": 21,
+      "livro": "MM",
+      "titulo": "Personagens do Narrador",
+      "arquivo": "mm21-personagens-do-narrador.pdf",
+      "paginas": 35,
+      "bytes": 1006194
+    }
+  ]
+}

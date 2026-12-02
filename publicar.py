@@ -112,9 +112,13 @@ def montar_dist(capitulos, versao):
 def secao_pagamento(cfg):
     pix = cfg.get("pix") or {}
     blocos = []
-    if pix.get("chave"):
-        import segno
+    codigo = (pix.get("copia_e_cola") or "").strip()
+    if codigo and crc16(codigo[:-4]) != codigo[-4:].upper():
+        sys.exit("config.json: o CRC do pix.copia_e_cola não confere; copie o código de novo do app do banco")
+    if not codigo and pix.get("chave"):
         codigo = pix_copia_e_cola(pix["chave"], pix.get("nome", ""), pix.get("cidade", ""))
+    if codigo:
+        import segno
         segno.make(codigo, error="m").save(str(RAIZ / "pix.svg"), scale=5, border=2, dark="#000", light="#fff")
         blocos.append(f"""
       <div class="pix">
@@ -122,7 +126,7 @@ def secao_pagamento(cfg):
         <div>
           <h3>Pix</h3>
           <p>Leia o QR Code no app do seu banco e digite o valor que quiser. Ou use o Pix copia e cola:</p>
-          <textarea id="pix" readonly rows="4">{html.escape(codigo)}</textarea>
+          <textarea id="pix" readonly rows="5">{html.escape(codigo)}</textarea>
           <button type="button" id="copiar">Copiar código Pix</button>
         </div>
       </div>""")
@@ -146,7 +150,7 @@ def secao_pagamento(cfg):
     </section>"""
 
 
-def gerar_pagina(capitulos, versao, nome_zip, base, cfg):
+def gerar_pagina(capitulos, versao, nome_zip, base, cfg, zip_bytes=None):
     grupos = []
     for livro, (nome, sub) in LIVROS.items():
         itens = [c for c in capitulos if c["livro"] == livro]
@@ -159,7 +163,8 @@ def gerar_pagina(capitulos, versao, nome_zip, base, cfg):
             for c in itens)
         grupos.append(f'<section><h2>{nome}</h2><p class="sub">{html.escape(sub)}</p><ol>{linhas}</ol></section>')
     total = sum(c["bytes"] for c in capitulos)
-    zip_bytes = (DIST / nome_zip).stat().st_size
+    if zip_bytes is None:
+        zip_bytes = (DIST / nome_zip).stat().st_size
     modelo = (RAIZ / "modelo.html").read_text(encoding="utf-8")
     trocas = {
         "{{versao}}": html.escape(versao),
@@ -176,7 +181,7 @@ def gerar_pagina(capitulos, versao, nome_zip, base, cfg):
         modelo = modelo.replace(k, v)
     (RAIZ / "index.html").write_text(modelo, encoding="utf-8")
     (RAIZ / "capitulos.json").write_text(json.dumps(
-        {"versao": versao, "data": date.today().isoformat(),
+        {"versao": versao, "data": date.today().isoformat(), "zip": nome_zip, "zip_bytes": zip_bytes,
          "capitulos": [{k: c[k] for k in ("numero", "livro", "titulo", "arquivo", "paginas", "bytes")} for c in capitulos]},
         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -191,11 +196,29 @@ def main():
     ap.add_argument("versao", help="tag da versão, ex.: v2026.12.02")
     ap.add_argument("--origem", default=str(RAIZ.parent / "a5esrd-ptbr" / "saida" / "pdf-json"))
     ap.add_argument("--previa", action="store_true", help="só monta, com links locais; não publica")
+    ap.add_argument("--so-pagina", action="store_true",
+                    help="regera e publica só a página (ex.: mudou config.json), apontando para o Release já existente")
     a = ap.parse_args()
     if not re.fullmatch(r"v[\w.\-]+", a.versao):
         sys.exit("versão deve começar com v, ex.: v2026.12.02")
 
     cfg = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
+
+    if a.so_pagina:
+        atual = json.loads((RAIZ / "capitulos.json").read_text(encoding="utf-8"))
+        if atual["versao"] != a.versao:
+            sys.exit(f"a página publicada é da versão {atual['versao']}; use essa versão com --so-pagina")
+        assets = json.loads(subprocess.run(["gh", "release", "view", a.versao, "-R", REPO, "--json", "assets"],
+                                           cwd=RAIZ, capture_output=True, text=True, check=True).stdout)["assets"]
+        nome_zip = f"a5esrd-ptbr-{a.versao}.zip"
+        zip_bytes = next(x["size"] for x in assets if x["name"] == nome_zip)
+        gerar_pagina(atual["capitulos"], a.versao, nome_zip,
+                     f"https://github.com/{REPO}/releases/download/{a.versao}/", cfg, zip_bytes)
+        rodar("git", "add", "-A")
+        rodar("git", "commit", "-m", f"Página da versão {a.versao}: config.json atualizado")
+        rodar("git", "push")
+        print("publicado: https://perseuwar.github.io/a5esrd-ptbr-pdf/")
+        return
     capitulos = coletar(Path(a.origem))
     nome_zip = montar_dist(capitulos, a.versao)
 

@@ -21,8 +21,9 @@ Depois da prévia, rode a versão sem `--previa` (ou `git checkout index.html`) 
 
 ## Pague o quanto quiser
 
-Preencha `config.json` (chave Pix, link de pagamento de valor livre, página no itch.io) e publique uma
-nova versão. Campo vazio não aparece na página. O QR Code Pix é estático, sem valor, e precisa do
+Preencha `config.json` (código Pix copia e cola sem valor, link de pagamento de valor livre, página no
+itch.io) e republique só a página, sem criar Release: `python publicar.py <versão atual> --so-pagina`.
+Campo vazio não aparece na página. O QR Code Pix é estático, sem valor, e precisa do
 pacote `segno` (`pip install segno`). Use chave aleatória ou e-mail, nunca o CPF.
 
 ## Licença

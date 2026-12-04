@@ -8,12 +8,12 @@
 <style>
   :root {
     --fundo: #f7f5f0; --cartao: #ffffff; --texto: #1f1d1a; --suave: #6b655c;
-    --borda: #e2ddd3; --destaque: #8a2b1f; --destaque-texto: #ffffff; --hover: #f1ede4;
+    --borda: #e2ddd3; --destaque: #46dddc; --destaque-texto: #0f2423; --link: #0b6b6a; --hover: #f1ede4;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --fundo: #191816; --cartao: #22201d; --texto: #ece7df; --suave: #a39c90;
-      --borda: #36332e; --destaque: #e08a6f; --destaque-texto: #191816; --hover: #2b2925;
+      --borda: #36332e; --destaque: #46dddc; --destaque-texto: #0f2423; --link: #46dddc; --hover: #2b2925;
     }
   }
   * { box-sizing: border-box; }
@@ -24,14 +24,14 @@
   h2 { font-size: 1.15rem; margin: 36px 0 2px; }
   h3 { margin: 0 0 4px; font-size: 1rem; }
   p { margin: 0 0 12px; }
-  a { color: var(--destaque); }
+  a { color: var(--link); }
   .lead { color: var(--suave); font-size: 1.05rem; }
   .sub { color: var(--suave); font-size: .9rem; margin: 0 0 10px; }
   .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
   .botao, button { display: inline-block; background: var(--destaque); color: var(--destaque-texto);
            border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 600;
            text-decoration: none; cursor: pointer; }
-  .botao.secundario { background: transparent; color: var(--destaque); box-shadow: inset 0 0 0 1.5px var(--destaque); }
+  .botao.secundario { background: transparent; color: var(--link); box-shadow: inset 0 0 0 1.5px var(--link); }
   .botao small { font-weight: 400; opacity: .85; }
   ol { list-style: none; margin: 0; padding: 0; background: var(--cartao);
        border: 1px solid var(--borda); border-radius: 10px; overflow: hidden; }

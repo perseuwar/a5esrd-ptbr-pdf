@@ -172,5 +172,19 @@
       "paginas": 35,
       "bytes": 1015724
     }
+  ],
+  "fichas": [
+    {
+      "titulo": "Ficha para imprimir",
+      "arquivo": "A5E_Ficha_PB_ptBR.pdf",
+      "paginas": 4,
+      "bytes": 271699
+    },
+    {
+      "titulo": "Ficha preenchível",
+      "arquivo": "A5E_Ficha_PB_ptBR_preenchivel.pdf",
+      "paginas": 4,
+      "bytes": 616909
+    }
   ]
 }

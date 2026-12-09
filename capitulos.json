@@ -1,8 +1,8 @@
 {
-  "versao": "v2026.12.04.1",
-  "data": "2026-12-04",
-  "zip": "a5esrd-ptbr-v2026.12.04.1.zip",
-  "zip_bytes": 13125421,
+  "versao": "v2026.12.08",
+  "data": "2026-12-08",
+  "zip": "a5esrd-ptbr-v2026.12.08.zip",
+  "zip_bytes": 13133020,
   "capitulos": [
     {
       "numero": 1,
@@ -34,15 +34,15 @@
       "titulo": "Classes de Aventureiros",
       "arquivo": "ag04-classes-de-aventureiros.pdf",
       "paginas": 205,
-      "bytes": 5068609
+      "bytes": 5068203
     },
     {
       "numero": 5,
       "livro": "AG",
       "titulo": "Equipamento",
       "arquivo": "ag05-equipamento.pdf",
-      "paginas": 71,
-      "bytes": 2002852
+      "paginas": 73,
+      "bytes": 2003750
     },
     {
       "numero": 6,
@@ -50,7 +50,7 @@
       "titulo": "Multiclasse e Talentos",
       "arquivo": "ag06-multiclasse-e-talentos.pdf",
       "paginas": 30,
-      "bytes": 786738
+      "bytes": 786743
     },
     {
       "numero": 7,
@@ -82,7 +82,7 @@
       "titulo": "Manobras de Combate",
       "arquivo": "ag10-manobras-de-combate.pdf",
       "paginas": 37,
-      "bytes": 793847
+      "bytes": 793583
     },
     {
       "numero": 11,
@@ -90,7 +90,7 @@
       "titulo": "Conjuração",
       "arquivo": "ag11-conjuracao.pdf",
       "paginas": 163,
-      "bytes": 3710038
+      "bytes": 3709403
     },
     {
       "numero": 12,
@@ -114,7 +114,7 @@
       "titulo": "Exploração",
       "arquivo": "tt14-exploracao.pdf",
       "paginas": 75,
-      "bytes": 4267890
+      "bytes": 4267934
     },
     {
       "numero": 15,
@@ -138,15 +138,15 @@
       "titulo": "Recompensas de Aventura",
       "arquivo": "tt17-recompensas-de-aventura.pdf",
       "paginas": 38,
-      "bytes": 1407176
+      "bytes": 1407168
     },
     {
       "numero": 18,
       "livro": "TT",
       "titulo": "Equipamento Encantado",
       "arquivo": "tt18-equipamento-encantado.pdf",
-      "paginas": 181,
-      "bytes": 3642387
+      "paginas": 182,
+      "bytes": 3656316
     },
     {
       "numero": 19,
@@ -154,7 +154,7 @@
       "titulo": "Monstros",
       "arquivo": "mm19-monstros.pdf",
       "paginas": 284,
-      "bytes": 7058422
+      "bytes": 7058350
     },
     {
       "numero": 20,
@@ -162,7 +162,7 @@
       "titulo": "Bestas e Criaturas",
       "arquivo": "mm20-bestas-e-criaturas.pdf",
       "paginas": 35,
-      "bytes": 1308778
+      "bytes": 1308861
     },
     {
       "numero": 21,
@@ -170,7 +170,7 @@
       "titulo": "Personagens do Narrador",
       "arquivo": "mm21-personagens-do-narrador.pdf",
       "paginas": 35,
-      "bytes": 1015727
+      "bytes": 1015886
     }
   ],
   "fichas": [
@@ -178,13 +178,13 @@
       "titulo": "Ficha para imprimir",
       "arquivo": "A5E_Ficha_PB_ptBR.pdf",
       "paginas": 4,
-      "bytes": 271699
+      "bytes": 250644
     },
     {
       "titulo": "Ficha preenchível",
       "arquivo": "A5E_Ficha_PB_ptBR_preenchivel.pdf",
       "paginas": 4,
-      "bytes": 616909
+      "bytes": 595833
     }
   ]
 }

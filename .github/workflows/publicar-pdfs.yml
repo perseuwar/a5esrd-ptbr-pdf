@@ -1,0 +1,247 @@
+# Gera e publica os PDFs quando o main do a5esrd-ptbr muda (README, «Publicação automática»).
+# A cada 3 horas (ou à mão, em Actions):
+# 1. conferir: o commit do main do a5esrd-ptbr já foi publicado? A versão publicada guarda o commit de origem num
+#    comentário escondido nas notas do Release mais recente (<!-- a5esrd-ptbr: <commit> -->).
+# 2. gerar (Windows, como no PC do tradutor: o Chromium no Linux quebra as linhas de outro jeito e muda as páginas):
+#    json_render.py, conferência das referências de página e comparação, página por página, com o Release atual.
+# 3. publicar, se algum capítulo mudou: tools/publicar_pdf.py do próprio commit (Release com os PDFs, o ZIP e as
+#    fichas do Release anterior; página, commit e push). Se nada mudou, só anota o commit no Release atual.
+# Referência de página errada ou erro no render fazem a execução falhar sem publicar; o commit fica anotado como
+# falho e as execuções agendadas seguintes esperam um commit novo (à mão, roda de novo).
+# Segredo: DADOS_DEPLOY_KEY (chave SSH só de leitura do a5esrd-ptbr, em Deploy keys de lá).
+name: Publicar PDFs
+
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: 'Gerar mesmo que o commit já esteja publicado'
+        type: boolean
+        default: false
+
+concurrency:
+  group: publicar-pdfs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PLAYWRIGHT: '1.65.2'
+  PYMUPDF: '2.1'
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      novo: ${{ steps.conferir.outputs.novo }}
+      atual: ${{ steps.conferir.outputs.atual }}
+    steps:
+      - id: conferir
+        env:
+          DADOS_DEPLOY_KEY: ${{ secrets.DADOS_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          FORCAR: ${{ github.event_name == 'workflow_dispatch' && inputs.forcar }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DADOS_DEPLOY_KEY" > ~/.ssh/dados
+          chmod 600 ~/.ssh/dados
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >> ~/.ssh/known_hosts
+          novo=$(GIT_SSH_COMMAND="ssh -i ~/.ssh/dados -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            git ls-remote git@github.com:perseuwar/a5esrd-ptbr.git refs/heads/main | cut -f1)
+          rm -f ~/.ssh/dados
+          test -n "$novo"
+          atual=$(gh release view -R "$REPO" --json tagName -q .tagName)
+          notas=$(gh release view -R "$REPO" --json body -q .body)
+          publicado=$(grep -o -E '<!-- a5esrd-ptbr: [0-9a-f]{40} -->' <<< "$notas" | grep -o -E '[0-9a-f]{40}' || true)
+          falhou=$(grep -o -E '<!-- a5esrd-ptbr-falhou: [0-9a-f]{40} -->' <<< "$notas" | grep -o -E '[0-9a-f]{40}' || true)
+          if [ "$novo" = "$publicado" ] && [ "$FORCAR" != "true" ]; then
+            echo "Commit ${novo:0:7} já publicado em $atual." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$novo" = "$falhou" ] && [ "$MANUAL" != "true" ]; then
+            echo "Commit ${novo:0:7} falhou antes; espera commit novo ou execução à mão." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "novo=$novo" >> "$GITHUB_OUTPUT"
+          echo "atual=$atual" >> "$GITHUB_OUTPUT"
+
+  gerar:
+    needs: conferir
+    if: needs.conferir.outputs.novo != ''
+    runs-on: windows-latest
+    timeout-minutes: 45
+    outputs:
+      mudou: ${{ steps.comparar.outputs.mudou }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      NOVO: ${{ needs.conferir.outputs.novo }}
+      ATUAL: ${{ needs.conferir.outputs.atual }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: pagina
+
+      - name: a5esrd-ptbr no commit novo
+        env:
+          DADOS_DEPLOY_KEY: ${{ secrets.DADOS_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DADOS_DEPLOY_KEY" > ~/.ssh/dados
+          chmod 600 ~/.ssh/dados
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >> ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/dados -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git init -q src
+          git -C src remote add origin git@github.com:perseuwar/a5esrd-ptbr.git
+          git -C src fetch -q --depth 1 origin "$NOVO"
+          git -C src checkout -q FETCH_HEAD
+          # a chave sai do disco antes do pip install, que roda código de pacotes de terceiros
+          rm -f ~/.ssh/dados
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - run: |
+          pip install -q "playwright==$PLAYWRIGHT" "pymupdf==$PYMUPDF"
+          python -m playwright install chromium
+
+      - name: Gerar os PDFs
+        run: cd src && python tools/json_render.py pdf --todos --saida ../pdf
+
+      - name: Conferir as referências de página
+        run: python pagina/.github/scripts/conferir_paginas.py pdf
+
+      - name: Comparar com o Release atual
+        id: comparar
+        run: |
+          set -euo pipefail
+          gh release download "$ATUAL" -R "$GITHUB_REPOSITORY" -p '[a-z][a-z][0-9][0-9]-*.pdf' -D publicada
+          python pagina/.github/scripts/comparar_pdfs.py pdf publicada | tee comparacao.txt
+          { echo "Comparação com $ATUAL:"; echo; sed 's/^/- /' comparacao.txt; } >> "$GITHUB_STEP_SUMMARY"
+
+      - if: steps.comparar.outputs.mudou == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pdf
+          path: pdf/*.pdf
+          retention-days: 1
+
+  publicar:
+    needs: [conferir, gerar]
+    if: needs.gerar.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    env:
+      NOVO: ${{ needs.conferir.outputs.novo }}
+      ATUAL: ${{ needs.conferir.outputs.atual }}
+      GH_TOKEN: ${{ github.token }}
+      TZ: America/Sao_Paulo
+    steps:
+      # o publicar_pdf.py faz pull, commit e push da página nesta cópia
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pagina
+
+      - name: a5esrd-ptbr no commit novo (publicar_pdf.py, modelo e meios de pagamento)
+        env:
+          DADOS_DEPLOY_KEY: ${{ secrets.DADOS_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DADOS_DEPLOY_KEY" > ~/.ssh/dados
+          chmod 600 ~/.ssh/dados
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >> ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/dados -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git init -q src
+          git -C src remote add origin git@github.com:perseuwar/a5esrd-ptbr.git
+          git -C src fetch -q --depth 1 origin "$NOVO"
+          git -C src checkout -q FETCH_HEAD
+          rm -f ~/.ssh/dados
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pdf
+          path: pdf
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - run: pip install -q pypdf==7.2.0 segno==1.6.6
+
+      - name: Publicar
+        run: |
+          set -euo pipefail
+          # as fichas de personagem não estão no git do a5esrd-ptbr: vêm do Release anterior
+          gh release download "$ATUAL" -R "$GITHUB_REPOSITORY" -p 'A5E_Ficha_*.pdf' -D fichas
+          base="v$(date +%Y.%m.%d)"; versao="$base"
+          for i in 1 2 3 4 5 6 7 8 9; do
+            gh release view "$versao" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || break
+            versao="$base.$i"
+          done
+          git -C pagina config user.name 'github-actions[bot]'
+          git -C pagina config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python src/tools/publicar_pdf.py "$versao" --origem pdf --fichas fichas --pagina pagina
+          gh release view "$versao" -R "$GITHUB_REPOSITORY" --json body -q .body > notas.md
+          printf '\n<!-- a5esrd-ptbr: %s -->\n' "$NOVO" >> notas.md
+          gh release edit "$versao" -R "$GITHUB_REPOSITORY" --notes-file notas.md
+          # push feito com o GITHUB_TOKEN pode não disparar o Pages: pede a publicação
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || echo "::warning::não consegui pedir a publicação do Pages"
+          echo "Publicado $versao (a5esrd-ptbr ${NOVO:0:7}): https://pdf.tavernadovelho.com.br/" >> "$GITHUB_STEP_SUMMARY"
+
+  # nada mudou nos PDFs (mudança só em ferramentas ou em dados fora dos capítulos): anota o commit no Release atual
+  anotar:
+    needs: [conferir, gerar]
+    if: needs.gerar.outputs.mudou == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      NOVO: ${{ needs.conferir.outputs.novo }}
+      ATUAL: ${{ needs.conferir.outputs.atual }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          set -euo pipefail
+          gh release view "$ATUAL" -R "$GITHUB_REPOSITORY" --json body -q .body \
+            | sed -E '/<!-- a5esrd-ptbr(-falhou)?: [0-9a-f]{40} -->/d' > notas.md
+          printf '\n<!-- a5esrd-ptbr: %s -->\n' "$NOVO" >> notas.md
+          gh release edit "$ATUAL" -R "$GITHUB_REPOSITORY" --notes-file notas.md
+          echo "PDFs iguais aos de $ATUAL; commit ${NOVO:0:7} anotado nele." >> "$GITHUB_STEP_SUMMARY"
+
+  # falhou ao gerar, conferir ou publicar: anota o commit, para as execuções agendadas não repetirem o erro
+  anotar-falha:
+    needs: [conferir, gerar, publicar]
+    if: failure() && needs.conferir.outputs.novo != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      NOVO: ${{ needs.conferir.outputs.novo }}
+      ATUAL: ${{ needs.conferir.outputs.atual }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          set -euo pipefail
+          gh release view "$ATUAL" -R "$GITHUB_REPOSITORY" --json body -q .body \
+            | sed -E '/<!-- a5esrd-ptbr-falhou: [0-9a-f]{40} -->/d' > notas.md
+          printf '\n<!-- a5esrd-ptbr-falhou: %s -->\n' "$NOVO" >> notas.md
+          gh release edit "$ATUAL" -R "$GITHUB_REPOSITORY" --notes-file notas.md

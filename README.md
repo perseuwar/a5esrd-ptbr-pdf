@@ -33,7 +33,8 @@ commit novo, e a execução à mão tenta de novo. *Forçar* gera mesmo com o co
 Publicar à mão (`python tools/publicar_pdf.py <versão>` no repositório da tradução) continua valendo; o Release
 feito assim não tem a anotação, e a próxima execução agendada gera, compara e só anota, sem versão nova, se os
 PDFs forem os mesmos. A diferença entre o render do PC e o do runner é mínima (um número de lista 0,8 pt
-deslocado em duas páginas do AG05), mas conta como mudança.
+deslocado em duas páginas do AG05, uns 20 pixels) e não conta como mudança: a comparação exige texto igual e
+tolera até 0,1% dos pixels de cada página.
 
 Configuração (*Settings → Secrets and variables → Actions*): segredo `DADOS_DEPLOY_KEY`, chave SSH privada cuja
 pública está em *Deploy keys* do repositório da tradução, só leitura.

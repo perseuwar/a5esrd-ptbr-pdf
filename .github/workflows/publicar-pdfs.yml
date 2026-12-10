@@ -9,6 +9,8 @@
 # Referência de página errada ou erro no render fazem a execução falhar sem publicar; o commit fica anotado como
 # falho e as execuções agendadas seguintes esperam um commit novo (à mão, roda de novo).
 # Segredo: DADOS_DEPLOY_KEY (chave SSH só de leitura do a5esrd-ptbr, em Deploy keys de lá).
+# O log é público: as ferramentas do a5esrd-ptbr rodam por .github/scripts/sem_traceback.py (erro inesperado mostra só
+# a mensagem, não linhas do código) e os pacotes do pip vêm de .github/requisitos/, conferidos por hash.
 name: Publicar PDFs
 
 on:
@@ -27,10 +29,6 @@ concurrency:
 
 permissions:
   contents: read
-
-env:
-  PLAYWRIGHT: '1.65.2'
-  PYMUPDF: '2.1'
 
 jobs:
   conferir:
@@ -115,11 +113,11 @@ jobs:
           python-version: '3.13'
 
       - run: |
-          pip install -q "playwright==$PLAYWRIGHT" "pymupdf==$PYMUPDF"
+          pip install -q --require-hashes --no-deps -r pagina/.github/requisitos/render.txt
           python -m playwright install chromium
 
       - name: Gerar os PDFs
-        run: cd src && python tools/json_render.py pdf --todos --saida ../pdf
+        run: cd src && python ../pagina/.github/scripts/sem_traceback.py tools/json_render.py pdf --todos --saida ../pdf
 
       - name: Conferir as referências de página
         run: python pagina/.github/scripts/conferir_paginas.py pdf
@@ -183,7 +181,7 @@ jobs:
         with:
           python-version: '3.13'
 
-      - run: pip install -q pypdf==7.2.0 segno==1.6.6
+      - run: pip install -q --require-hashes --no-deps -r pagina/.github/requisitos/publicar.txt
 
       - name: Publicar
         run: |
@@ -197,7 +195,7 @@ jobs:
           done
           git -C pagina config user.name 'github-actions[bot]'
           git -C pagina config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python src/tools/publicar_pdf.py "$versao" --origem pdf --fichas fichas --pagina pagina
+          python pagina/.github/scripts/sem_traceback.py src/tools/publicar_pdf.py "$versao" --origem pdf --fichas fichas --pagina pagina
           gh release view "$versao" -R "$GITHUB_REPOSITORY" --json body -q .body > notas.md
           printf '\n<!-- a5esrd-ptbr: %s -->\n' "$NOVO" >> notas.md
           gh release edit "$versao" -R "$GITHUB_REPOSITORY" --notes-file notas.md

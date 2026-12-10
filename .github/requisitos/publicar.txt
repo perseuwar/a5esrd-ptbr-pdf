@@ -1,0 +1,5 @@
+# Publicação (tools/publicar_pdf.py: número de páginas e QR Code Pix), no runner Ubuntu. Instalar com:
+#   pip install --require-hashes --no-deps -r .github/requisitos/publicar.txt
+# Os dois não têm dependências.
+pypdf==7.2.0 --hash=sha256:5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1
+segno==1.6.6 --hash=sha256:28c7d081ed0cf935e0411293a465efd4d500704072cdb039778a2ab8736190c7

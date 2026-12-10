@@ -36,8 +36,18 @@ PDFs forem os mesmos. A diferença entre o render do PC e o do runner é mínima
 deslocado em duas páginas do AG05), mas conta como mudança.
 
 Configuração (*Settings → Secrets and variables → Actions*): segredo `DADOS_DEPLOY_KEY`, chave SSH privada cuja
-pública está em *Deploy keys* do repositório da tradução, só leitura. Versões fixas no workflow: Playwright
-1.65.2 e PyMuPDF 2.1 no render (as mesmas do PC), pypdf 7.2.0 e segno 1.6.6 na publicação.
+pública está em *Deploy keys* do repositório da tradução, só leitura.
+
+O log das execuções é público, e o repositório da tradução, não:
+
+- as ferramentas dele (`json_render.py`, `publicar_pdf.py`) rodam por `.github/scripts/sem_traceback.py`: num erro
+  inesperado o log mostra só o tipo e a mensagem, sem as linhas de código do traceback; o detalhe se vê rodando o
+  mesmo comando no PC;
+- os pacotes do pip vêm de `.github/requisitos/` (`render.txt`: Playwright 1.65.2, greenlet e PyMuPDF 2.1, as
+  versões do PC; `publicar.txt`: pypdf 7.2.0 e segno 1.6.6), instalados com `--require-hashes --no-deps`: só entra o
+  arquivo com o hash anotado, e nada além da lista. O PyMuPDF 2.1 declara dependências que o render não usa
+  (pymupdf4llm, onnxruntime, numpy…); sem elas o render, a conferência e a comparação dão o mesmo resultado.
+  Para trocar de versão, o comentário no topo de cada arquivo diz como tirar o hash novo.
 
 ## Licença
 

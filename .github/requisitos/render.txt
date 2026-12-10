@@ -1,0 +1,8 @@
+# Render dos PDFs no runner Windows (Python 3.13, win_amd64). Instalar com:
+#   pip install --require-hashes --no-deps -r .github/requisitos/render.txt
+# Mesmas versões do PC. O pymupdf 2.1 declara pymupdf4llm, pymupdf-layout, onnxruntime, numpy etc., que o render
+# não usa (testado em 10/12/2026): por isso --no-deps. Para trocar de versão: pip download --only-binary=:all:
+# --platform win_amd64 --python-version 3.13 <pacote>==<versão> e pip hash do arquivo baixado.
+playwright==1.65.2 --hash=sha256:d0aec9e1c97b6f497f3d9f2ad6e1b7f299968e61239d71f100298b0690f3c776
+greenlet==3.5.6 --hash=sha256:5b602b4201b965a8354d74e232364a66ff243dd142e350d035f46169bb36e13d
+pymupdf==2.1 --hash=sha256:e1122bbc3a1212396f0d70d19f78e084991b59ebdfc9d846c28ca8b509de01ad

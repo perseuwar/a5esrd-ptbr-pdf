@@ -1,8 +1,8 @@
 {
-  "versao": "v2026.12.11",
-  "data": "2026-12-11",
-  "zip": "a5esrd-ptbr-v2026.12.11.zip",
-  "zip_bytes": 13134904,
+  "versao": "v2026.12.13",
+  "data": "2026-12-13",
+  "zip": "a5esrd-ptbr-v2026.12.13.zip",
+  "zip_bytes": 13134821,
   "capitulos": [
     {
       "numero": 1,
@@ -34,7 +34,7 @@
       "titulo": "Classes de Aventureiros",
       "arquivo": "ag04-classes-de-aventureiros.pdf",
       "paginas": 205,
-      "bytes": 5068205
+      "bytes": 5068214
     },
     {
       "numero": 5,

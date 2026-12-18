@@ -1,8 +1,8 @@
 {
-  "versao": "v2026.12.18",
+  "versao": "v2026.12.18.1",
   "data": "2026-12-18",
-  "zip": "a5esrd-ptbr-v2026.12.18.zip",
-  "zip_bytes": 13138261,
+  "zip": "a5esrd-ptbr-v2026.12.18.1.zip",
+  "zip_bytes": 13138303,
   "capitulos": [
     {
       "numero": 1,
@@ -42,7 +42,7 @@
       "titulo": "Equipamento",
       "arquivo": "ag05-equipamento.pdf",
       "paginas": 73,
-      "bytes": 2004778
+      "bytes": 2004876
     },
     {
       "numero": 6,

@@ -1,8 +1,8 @@
 {
-  "versao": "v2026.12.21",
-  "data": "2026-12-21",
-  "zip": "a5esrd-ptbr-v2026.12.21.zip",
-  "zip_bytes": 13138059,
+  "versao": "v2026.12.22",
+  "data": "2026-12-22",
+  "zip": "a5esrd-ptbr-v2026.12.22.zip",
+  "zip_bytes": 13141765,
   "capitulos": [
     {
       "numero": 1,
@@ -34,15 +34,15 @@
       "titulo": "Classes de Aventureiros",
       "arquivo": "ag04-classes-de-aventureiros.pdf",
       "paginas": 205,
-      "bytes": 5068584
+      "bytes": 5068168
     },
     {
       "numero": 5,
       "livro": "AG",
       "titulo": "Equipamento",
       "arquivo": "ag05-equipamento.pdf",
-      "paginas": 73,
-      "bytes": 2004855
+      "paginas": 72,
+      "bytes": 2008489
     },
     {
       "numero": 6,
@@ -50,7 +50,7 @@
       "titulo": "Multiclasse e Talentos",
       "arquivo": "ag06-multiclasse-e-talentos.pdf",
       "paginas": 30,
-      "bytes": 787191
+      "bytes": 787157
     },
     {
       "numero": 7,
@@ -73,8 +73,8 @@
       "livro": "AG",
       "titulo": "Combate e Ação Baseada em Turnos",
       "arquivo": "ag09-combate-e-acao-baseada-em-turnos.pdf",
-      "paginas": 21,
-      "bytes": 525903
+      "paginas": 22,
+      "bytes": 526939
     },
     {
       "numero": 10,
@@ -82,7 +82,7 @@
       "titulo": "Manobras de Combate",
       "arquivo": "ag10-manobras-de-combate.pdf",
       "paginas": 37,
-      "bytes": 793987
+      "bytes": 794379
     },
     {
       "numero": 11,
@@ -90,7 +90,7 @@
       "titulo": "Conjuração",
       "arquivo": "ag11-conjuracao.pdf",
       "paginas": 163,
-      "bytes": 3709751
+      "bytes": 3709650
     },
     {
       "numero": 12,
@@ -106,7 +106,7 @@
       "titulo": "Criação de Encontros",
       "arquivo": "tt13-criacao-de-encontros.pdf",
       "paginas": 19,
-      "bytes": 570855
+      "bytes": 570866
     },
     {
       "numero": 14,
@@ -114,7 +114,7 @@
       "titulo": "Exploração",
       "arquivo": "tt14-exploracao.pdf",
       "paginas": 75,
-      "bytes": 4268524
+      "bytes": 4268528
     },
     {
       "numero": 15,
@@ -130,7 +130,7 @@
       "titulo": "Moléstias",
       "arquivo": "tt16-molestias.pdf",
       "paginas": 17,
-      "bytes": 353821
+      "bytes": 353758
     },
     {
       "numero": 17,
@@ -138,7 +138,7 @@
       "titulo": "Recompensas de Aventura",
       "arquivo": "tt17-recompensas-de-aventura.pdf",
       "paginas": 38,
-      "bytes": 1407959
+      "bytes": 1407969
     },
     {
       "numero": 18,
@@ -146,7 +146,7 @@
       "titulo": "Equipamento Encantado",
       "arquivo": "tt18-equipamento-encantado.pdf",
       "paginas": 182,
-      "bytes": 3656714
+      "bytes": 3656710
     },
     {
       "numero": 19,
@@ -154,7 +154,7 @@
       "titulo": "Monstros",
       "arquivo": "mm19-monstros.pdf",
       "paginas": 284,
-      "bytes": 7056181
+      "bytes": 7056163
     },
     {
       "numero": 20,
@@ -170,7 +170,7 @@
       "titulo": "Personagens do Narrador",
       "arquivo": "mm21-personagens-do-narrador.pdf",
       "paginas": 35,
-      "bytes": 1016326
+      "bytes": 1016768
     }
   ],
   "fichas": [

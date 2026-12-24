@@ -1,8 +1,8 @@
 {
-  "versao": "v2026.12.23",
-  "data": "2026-12-23",
-  "zip": "a5esrd-ptbr-v2026.12.23.zip",
-  "zip_bytes": 13141756,
+  "versao": "v2026.12.24",
+  "data": "2026-12-24",
+  "zip": "a5esrd-ptbr-v2026.12.24.zip",
+  "zip_bytes": 13142235,
   "capitulos": [
     {
       "numero": 1,
@@ -34,7 +34,7 @@
       "titulo": "Classes de Aventureiros",
       "arquivo": "ag04-classes-de-aventureiros.pdf",
       "paginas": 205,
-      "bytes": 5068174
+      "bytes": 5068178
     },
     {
       "numero": 5,
@@ -42,7 +42,7 @@
       "titulo": "Equipamento",
       "arquivo": "ag05-equipamento.pdf",
       "paginas": 72,
-      "bytes": 2008489
+      "bytes": 2008788
     },
     {
       "numero": 6,

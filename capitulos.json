@@ -209,6 +209,30 @@
       "arquivo": "A5E_Ficha_Caligo.pdf",
       "paginas": 4,
       "bytes": 413875
+    },
+    {
+      "titulo": "Pugilista, 8º nível: adepto 4 / patrulheiro 4",
+      "arquivo": "A5E_Ficha_Vigilante_Pugilista_8.pdf",
+      "paginas": 4,
+      "bytes": 620074
+    },
+    {
+      "titulo": "Pugilista, 12º nível: adepto 8 / patrulheiro 4",
+      "arquivo": "A5E_Ficha_Vigilante_Pugilista_12.pdf",
+      "paginas": 4,
+      "bytes": 623271
+    },
+    {
+      "titulo": "Caçador, 8º nível: patrulheiro 4 / adepto 4",
+      "arquivo": "A5E_Ficha_Vigilante_Cacador_8.pdf",
+      "paginas": 4,
+      "bytes": 620233
+    },
+    {
+      "titulo": "Caçador, 12º nível: patrulheiro 8 / adepto 4",
+      "arquivo": "A5E_Ficha_Vigilante_Cacador_12.pdf",
+      "paginas": 4,
+      "bytes": 625203
     }
   ]
 }
